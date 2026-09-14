@@ -1,0 +1,52 @@
+:root {
+  color: #17342e;
+  background: #edf5ee;
+  font-family: "Aptos", "Segoe UI", sans-serif;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: linear-gradient(130deg, #edf5ee 0%, #f7f5e9 52%, #f3ede4 100%); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.app-shell { width: min(1160px, calc(100% - 48px)); margin: auto; padding: 28px 0 56px; }
+.masthead { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; gap: 8px; align-items: center; color: #17342e; font-family: Georgia, serif; font-size: 27px; font-weight: 700; }
+.brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 7px; color: #fffaf2; background: #d95f3a; font-family: Georgia, serif; }
+.language-switcher { display: flex; align-items: center; gap: 3px; padding: 4px; border: 1px solid #c7d5ca; border-radius: 7px; background: #ffffffa6; }
+.language-switcher svg { margin: 0 3px; color: #587168; }
+.language-switcher button { min-width: 34px; border: 0; border-radius: 4px; padding: 5px; color: #587168; background: transparent; font-size: 12px; font-weight: 800; }
+.language-switcher button.selected { color: #fff; background: #17342e; }
+.intro { padding: 64px 0 36px; max-width: 690px; }
+.intro p, .eyebrow { margin: 0 0 9px; color: #6b7d74; font-size: 12px; font-weight: 800; letter-spacing: 0; text-transform: uppercase; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 12px; color: #17342e; font-family: Georgia, serif; font-size: clamp(38px, 5vw, 67px); font-weight: 500; line-height: .98; letter-spacing: 0; }
+h2 { margin-bottom: 0; font-family: Georgia, serif; font-size: 26px; font-weight: 500; }
+.intro > span { color: #587168; font-size: 17px; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.metric { min-height: 176px; padding: 22px; border: 1px solid #d3dfd1; border-radius: 8px; background: #ffffffb5; box-shadow: 0 14px 30px #3353480d; }
+.metric svg { margin-bottom: 17px; color: #d95f3a; }
+.metric.workday svg { color: #33866f; }
+.metric.holiday svg { color: #b67c2c; }
+.metric.vacation svg { color: #4c7eb8; }
+.metric p { margin-bottom: 5px; color: #587168; font-size: 13px; }
+.metric strong { display: block; color: #17342e; font-family: Georgia, serif; font-size: 48px; font-weight: 500; line-height: 1; }
+.metric span { display: block; margin-top: 9px; color: #718078; font-size: 12px; }
+.dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.progress-panel, .calculation-panel { min-height: 300px; padding: 26px; border: 1px solid #d3dfd1; border-radius: 8px; background: #ffffffb5; }
+.ring-wrap { display: flex; align-items: center; gap: 35px; justify-content: center; padding-top: 20px; }
+.year-ring { display: grid; width: 188px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: conic-gradient(#d95f3a 0 var(--progress), #b9d2be var(--progress) 100%); }
+.workday-ring { background: conic-gradient(#33866f 0 var(--progress), #b9d2be var(--progress) 100%); }
+.year-ring > div { display: grid; width: 136px; aspect-ratio: 1; place-content: center; text-align: center; border-radius: 50%; background: #fbfcf8; }
+.year-ring strong { font-family: Georgia, serif; font-size: 36px; font-weight: 500; }
+.year-ring span { color: #6b7d74; font-size: 12px; }
+.legend { display: grid; gap: 13px; color: #587168; font-size: 13px; }
+.legend span { display: flex; align-items: center; gap: 8px; }.legend b { margin-left: auto; color: #17342e; }.legend i { width: 9px; height: 9px; border-radius: 50%; }.elapsed-dot { background: #d95f3a; }.remaining-dot { background: #b9d2be; }
+.calculation-panel dl { margin: 27px 0 0; }.calculation-panel dl div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #e2e9df; }.calculation-panel dt { color: #587168; }.calculation-panel dd { margin: 0; font-weight: 700; }.calculation-panel .net { margin-top: 8px; border: 0; color: #17342e; font-size: 17px; }.calculation-panel .net dd { font-family: Georgia, serif; font-size: 25px; }
+.calculation-wide { grid-column: 1 / -1; min-height: 0; }
+.holiday-detail { position: relative; display: inline-flex; }.holiday-trigger { display: inline-flex; align-items: center; gap: 5px; border: 0; padding: 0; color: inherit; background: transparent; font-size: inherit; }.holiday-trigger svg { color: #b67c2c; }.holiday-tooltip { position: absolute; z-index: 2; left: 0; bottom: calc(100% + 9px); display: grid; width: max-content; max-width: min(300px, calc(100vw - 60px)); gap: 5px; padding: 11px 12px; border: 1px solid #d6dfd3; border-radius: 6px; color: #587168; background: #fffdf8; box-shadow: 0 10px 24px #17342e22; font-size: 12px; line-height: 1.35; opacity: 0; pointer-events: none; transform: translateY(3px); transition: opacity 120ms ease, transform 120ms ease; visibility: hidden; }.holiday-tooltip strong { color: #17342e; font-size: 12px; }.holiday-detail:hover .holiday-tooltip, .holiday-detail:focus-within .holiday-tooltip { opacity: 1; transform: translateY(0); visibility: visible; }
+.leave-section { margin-top: 14px; padding: 26px; border: 1px solid #d3dfd1; border-radius: 8px; background: #ffffffb5; }.section-heading { display: flex; justify-content: space-between; align-items: flex-end; }.leave-form { display: grid; grid-template-columns: 1fr 1fr 1.4fr auto; gap: 12px; align-items: end; margin-top: 24px; }.leave-form label { display: grid; gap: 6px; color: #587168; font-size: 12px; font-weight: 700; }.leave-form input { width: 100%; min-height: 42px; border: 1px solid #c7d5ca; border-radius: 5px; padding: 8px 10px; color: #17342e; background: #fff; }.add-button { display: flex; min-height: 42px; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 5px; padding: 9px 14px; color: #fff; background: #17342e; font-size: 13px; font-weight: 700; white-space: nowrap; }.form-error { grid-column: 1 / -1; margin: 0; color: #ad3b22; font-size: 13px; }.leave-list { display: grid; gap: 8px; margin-top: 22px; }.empty-state { margin: 0; padding: 18px; color: #718078; text-align: center; border: 1px dashed #c7d5ca; }.leave-entry { display: flex; align-items: center; justify-content: space-between; padding: 12px 0 12px 14px; border-bottom: 1px solid #e2e9df; }.leave-entry div { display: grid; gap: 5px; }.leave-entry strong { font-size: 14px; }.leave-entry span { display: flex; align-items: center; gap: 5px; color: #6b7d74; font-size: 13px; }.icon-button { display: grid; width: 38px; height: 38px; place-items: center; border: 0; border-radius: 5px; color: #a9462e; background: transparent; }.icon-button:hover { background: #fae6dd; }.dialog-backdrop { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: #17342e80; }.confirm-dialog { width: min(390px, 100%); padding: 26px; border-radius: 8px; background: #fffdf8; box-shadow: 0 20px 70px #12221e66; }.confirm-dialog p { margin-top: 11px; color: #587168; }.confirm-dialog > div { display: flex; justify-content: flex-end; gap: 9px; }.confirm-dialog button { min-height: 38px; border: 1px solid #c7d5ca; border-radius: 5px; padding: 7px 13px; color: #17342e; background: #fff; font-weight: 700; }.confirm-dialog .danger-button { border-color: #ad3b22; color: #fff; background: #ad3b22; }.screen-reader-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+button:focus-visible, input:focus-visible { outline: 3px solid #e0a466; outline-offset: 2px; }
+@media (max-width: 960px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .app-shell { width: min(100% - 28px, 600px); padding-top: 18px; }.intro { padding: 42px 0 28px; }.metrics, .dashboard-grid { grid-template-columns: 1fr; }.metric { min-height: 148px; }.leave-form { grid-template-columns: 1fr 1fr; }.label-field, .add-button { grid-column: 1 / -1; }.ring-wrap { flex-direction: column; gap: 18px; }.legend { width: 188px; }.progress-panel, .calculation-panel, .leave-section { padding: 20px; } }
+@media (max-width: 420px) { .leave-form { grid-template-columns: 1fr; }.leave-form label, .label-field, .add-button { grid-column: auto; } }
