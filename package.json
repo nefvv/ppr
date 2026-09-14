@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "A local web view of the time remaining in the year.",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
