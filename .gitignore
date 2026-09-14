@@ -4,3 +4,4 @@ dist-electron/
 dist-renderer/
 *.log
 .vercel
+.env*

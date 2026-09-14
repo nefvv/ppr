@@ -27,6 +27,20 @@ function save(data: AppData): AppData {
   return data;
 }
 
+export function saveLocal(data: AppData): AppData {
+  return save(data);
+}
+
+export function parseAppData(candidate: unknown): AppData {
+  const source = (candidate ?? {}) as Partial<AppData>;
+  return {
+    version: 2,
+    language: source.language === 'en' || source.language === 'ja' ? source.language : 'de',
+    leaveRecords: readRecords(source.leaveRecords),
+    companyHolidayRecords: readRecords(source.companyHolidayRecords),
+  };
+}
+
 export function loadData(): AppData {
   const raw = localStorage.getItem(storageKey);
   if (!raw) {
@@ -34,13 +48,7 @@ export function loadData(): AppData {
   }
 
   try {
-    const candidate = JSON.parse(raw) as Partial<AppData>;
-    return {
-      version: 2,
-      language: candidate.language === 'en' || candidate.language === 'ja' ? candidate.language : 'de',
-      leaveRecords: readRecords(candidate.leaveRecords),
-      companyHolidayRecords: readRecords(candidate.companyHolidayRecords),
-    };
+    return parseAppData(JSON.parse(raw));
   } catch {
     return defaultData();
   }

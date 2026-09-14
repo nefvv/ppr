@@ -10,13 +10,17 @@ body { margin: 0; min-width: 320px; background: linear-gradient(130deg, #edf5ee 
 button, input { font: inherit; }
 button { cursor: pointer; }
 .app-shell { width: min(1160px, calc(100% - 48px)); margin: auto; padding: 28px 0 56px; }
-.masthead { display: flex; align-items: center; justify-content: space-between; }
+.masthead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .brand { display: flex; gap: 8px; align-items: center; color: #17342e; font-family: Georgia, serif; font-size: 27px; font-weight: 700; }
 .brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 7px; color: #fffaf2; background: #d95f3a; font-family: Georgia, serif; }
+.masthead-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .language-switcher { display: flex; align-items: center; gap: 3px; padding: 4px; border: 1px solid #c7d5ca; border-radius: 7px; background: #ffffffa6; }
 .language-switcher svg { margin: 0 3px; color: #587168; }
 .language-switcher button { min-width: 34px; border: 0; border-radius: 4px; padding: 5px; color: #587168; background: transparent; font-size: 12px; font-weight: 800; }
 .language-switcher button.selected { color: #fff; background: #17342e; }
+.data-actions { display: flex; align-items: center; gap: 6px; padding: 4px; border: 1px solid #c7d5ca; border-radius: 7px; background: #ffffffa6; }
+.data-actions button { display: flex; align-items: center; gap: 5px; border: 0; border-radius: 4px; padding: 5px 8px; color: #587168; background: transparent; font-size: 12px; font-weight: 800; }
+.data-actions button:hover { color: #17342e; }
 .intro { padding: 64px 0 36px; max-width: 690px; }
 .intro p, .eyebrow { margin: 0 0 9px; color: #6b7d74; font-size: 12px; font-weight: 800; letter-spacing: 0; text-transform: uppercase; }
 h1, h2, p { margin-top: 0; }

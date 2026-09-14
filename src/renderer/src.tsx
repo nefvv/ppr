@@ -1,6 +1,6 @@
-import { FormEvent, startTransition, useEffect, useRef, useState } from 'react';
+import { ChangeEvent, FormEvent, startTransition, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BriefcaseBusiness, CalendarDays, ChevronRight, Globe2, Info, Palmtree, Plus, Trash2, Umbrella } from 'lucide-react';
+import { BriefcaseBusiness, CalendarDays, ChevronRight, Download, Globe2, Info, Palmtree, Plus, Trash2, Umbrella, Upload } from 'lucide-react';
 import {
   BERLIN_TIME_ZONE,
   getBerlinDate,
@@ -13,8 +13,9 @@ import {
   getYearSummary,
 } from '../shared/calendar';
 import type { IsoDate, LeaveRecord as CalendarLeaveRecord } from '../shared/calendar';
-import { addCompanyHoliday, addLeave, deleteCompanyHoliday, deleteLeave, loadData, setLanguage } from './storage';
+import { addCompanyHoliday, addLeave, deleteCompanyHoliday, deleteLeave, loadData, parseAppData, saveLocal, setLanguage } from './storage';
 import type { AppData, Language } from './storage';
+import { fetchRemote, pushRemote } from './sync';
 import './styles.css';
 
 const text = {
@@ -60,6 +61,9 @@ const text = {
     companyHolidayPlaceholder: 'z. B. Betriebsurlaub',
     addCompanyHoliday: 'Firmenfeiertag eintragen',
     noCompanyHolidays: 'Noch keine Firmenfeiertage eingetragen.',
+    exportData: 'Exportieren',
+    importData: 'Importieren',
+    importError: 'Die Datei konnte nicht gelesen werden.',
   },
   en: {
     title: 'Time still on your side.',
@@ -103,6 +107,9 @@ const text = {
     companyHolidayPlaceholder: 'e.g. Company closure',
     addCompanyHoliday: 'Add company holiday',
     noCompanyHolidays: 'No company holidays added yet.',
+    exportData: 'Export',
+    importData: 'Import',
+    importError: 'The file could not be read.',
   },
   ja: {
     title: 'まだ残っている時間。',
@@ -146,6 +153,9 @@ const text = {
     companyHolidayPlaceholder: '例: 会社休業日',
     addCompanyHoliday: '会社休日を追加',
     noCompanyHolidays: '会社休日はまだ登録されていません。',
+    exportData: 'エクスポート',
+    importData: 'インポート',
+    importError: 'ファイルを読み込めませんでした。',
   },
 } as const;
 
@@ -186,8 +196,10 @@ function App() {
   const [companyLabel, setCompanyLabel] = useState('');
   const [companyFormError, setCompanyFormError] = useState('');
   const [pendingDelete, setPendingDelete] = useState<{ record: CalendarLeaveRecord; type: 'company' | 'leave' } | null>(null);
+  const [importError, setImportError] = useState('');
   const deleteButton = useRef<HTMLButtonElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
+  const importInput = useRef<HTMLInputElement>(null);
   const language = data.language;
   const labels = text[language];
   const year = getYearSummary(today);
@@ -218,8 +230,55 @@ function App() {
     }
   }, [pendingDelete]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const syncFromRemote = () => {
+      fetchRemote().then((remote) => {
+        if (!cancelled && remote) {
+          saveLocal(remote);
+          setData(remote);
+        }
+      });
+    };
+
+    syncFromRemote();
+    window.addEventListener('focus', syncFromRemote);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('focus', syncFromRemote);
+    };
+  }, []);
+
   function updateData(nextData: AppData): void {
     startTransition(() => setData(nextData));
+    void pushRemote(nextData);
+  }
+
+  function handleExport(): void {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `ppr-${today}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function handleImport(event: ChangeEvent<HTMLInputElement>): void {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) {
+      return;
+    }
+
+    file
+      .text()
+      .then((text) => {
+        const imported = parseAppData(JSON.parse(text));
+        setImportError('');
+        updateData(saveLocal(imported));
+      })
+      .catch(() => setImportError(labels.importError));
   }
 
   function handleAddLeave(event: FormEvent<HTMLFormElement>): void {
@@ -271,13 +330,21 @@ function App() {
           <span className="brand-mark" aria-hidden="true">p</span>
           <span>ppr</span>
         </div>
-        <div className="language-switcher" aria-label="Language">
-          <Globe2 size={16} aria-hidden="true" />
-          <button className={language === 'de' ? 'selected' : ''} onClick={() => updateData(setLanguage(data, 'de'))}>DE</button>
-          <button className={language === 'en' ? 'selected' : ''} onClick={() => updateData(setLanguage(data, 'en'))}>EN</button>
-          <button className={language === 'ja' ? 'selected' : ''} onClick={() => updateData(setLanguage(data, 'ja'))}>JP</button>
+        <div className="masthead-actions">
+          <div className="language-switcher" aria-label="Language">
+            <Globe2 size={16} aria-hidden="true" />
+            <button className={language === 'de' ? 'selected' : ''} onClick={() => updateData(setLanguage(data, 'de'))}>DE</button>
+            <button className={language === 'en' ? 'selected' : ''} onClick={() => updateData(setLanguage(data, 'en'))}>EN</button>
+            <button className={language === 'ja' ? 'selected' : ''} onClick={() => updateData(setLanguage(data, 'ja'))}>JP</button>
+          </div>
+          <div className="data-actions" aria-label="Data">
+            <button type="button" onClick={handleExport} title={labels.exportData}><Download size={16} aria-hidden="true" />{labels.exportData}</button>
+            <button type="button" onClick={() => importInput.current?.click()} title={labels.importData}><Upload size={16} aria-hidden="true" />{labels.importData}</button>
+            <input ref={importInput} type="file" accept="application/json" hidden onChange={handleImport} />
+          </div>
         </div>
       </header>
+      {importError && <p className="form-error" role="alert">{importError}</p>}
 
       <section className="intro" aria-labelledby="page-title">
         <p>{formatDate(today, language)} · {BERLIN_TIME_ZONE}</p>
