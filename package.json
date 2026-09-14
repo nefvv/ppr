@@ -10,6 +10,7 @@
     "test": "vitest run --config vitest.config.mts"
   },
   "dependencies": {
+    "@vercel/functions": "^3.9.7",
     "@vitejs/plugin-react": "latest",
     "lucide-react": "latest",
     "react": "latest",
