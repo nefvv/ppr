@@ -94,14 +94,18 @@ At a glance, show how much of the year has passed and how much time remains, usi
 
 ## Docker
 
-Build and run the application as a local container:
+Build and run the application as a local container. The image contains the built app and a small Node server (`server/index.ts`) that replaces what Vercel provides: HTTP Basic Auth in front of everything (as in `middleware.ts`), static hosting, and `/api/data`. It runs as the unprivileged `node` user on port 3000 and refuses to start without credentials.
 
 ```sh
+printf 'BASIC_AUTH_USER=me\nBASIC_AUTH_PASS=change-me\n' > ppr.env && chmod 600 ppr.env
 docker build --tag ppr:local .
-docker run --detach --name ppr-web --publish 127.0.0.1:6789:80 ppr:local
+docker run --detach --name ppr-web --read-only --cap-drop ALL --security-opt no-new-privileges:true \
+  --tmpfs /tmp --env-file ppr.env --volume ppr-data:/data --publish 127.0.0.1:6789:3000 ppr:local
 ```
 
 Open `http://localhost:6789/`. Stop the container with `docker stop ppr-web`.
+
+Sync storage is chosen at runtime by `api/_storage.ts`: with `BLOB_READ_WRITE_TOKEN` set it uses Vercel Blob (as on Vercel), otherwise it stores `ppr-data.json` under `STORAGE_DIR` (default `/data`), written atomically via a temp file and rename. Other variables: `STATIC_DIR` (default `/app/dist`) and `PORT` (default `3000`). `GET /healthz` returns `ok` without authentication for container health checks.
 
 ## Suggested Enhancements
 

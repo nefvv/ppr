@@ -1,3 +1,3 @@
 docker build --tag ppr:local .
 docker rm --force ppr-web
-docker run --detach --name ppr-web --publish 127.0.0.1:6789:80 ppr:local
+docker run --detach --name ppr-web --read-only --cap-drop ALL --security-opt no-new-privileges:true --tmpfs /tmp --env-file ppr.env --volume ppr-data:/data --publish 127.0.0.1:6789:3000 ppr:local

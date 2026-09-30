@@ -1,7 +1,9 @@
 node_modules/
 dist/
+dist-server/
 dist-electron/
 dist-renderer/
 *.log
 .vercel
 .env*
+*.env

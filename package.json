@@ -8,7 +8,8 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "vitest run --config vitest.config.mts"
+    "test": "vitest run --config vitest.config.mts",
+    "build:server": "tsc -p tsconfig.server.json && esbuild server/index.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist-server/server.cjs --log-level=warning"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.0",
@@ -23,6 +24,7 @@
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "esbuild": "0.27.0",
     "typescript": "latest",
     "vitest": "latest"
   }

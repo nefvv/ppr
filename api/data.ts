@@ -1,4 +1,4 @@
-import { get, put } from '@vercel/blob';
+import { readText, writeText } from './_storage.js';
 
 export const config = {
   runtime: 'nodejs',
@@ -7,14 +7,8 @@ export const config = {
 const PATHNAME = 'ppr-data.json';
 
 export async function GET() {
-  const result = await get(PATHNAME, { access: 'private' });
-
-  if (!result) {
-    return new Response('null', { status: 200, headers: { 'content-type': 'application/json' } });
-  }
-
-  const text = await new Response(result.stream).text();
-  return new Response(text, { status: 200, headers: { 'content-type': 'application/json' } });
+  const text = await readText(PATHNAME);
+  return new Response(text ?? 'null', { status: 200, headers: { 'content-type': 'application/json' } });
 }
 
 export async function PUT(request: Request) {
@@ -26,11 +20,7 @@ export async function PUT(request: Request) {
     return new Response('Invalid JSON body', { status: 400 });
   }
 
-  await put(PATHNAME, body, {
-    access: 'private',
-    allowOverwrite: true,
-    contentType: 'application/json',
-  });
+  await writeText(PATHNAME, body);
 
   return new Response('ok', { status: 200 });
 }
